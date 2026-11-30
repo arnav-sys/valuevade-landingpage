@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="en-IN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Finance AI OS by Valuevade · The AI operating system for mutual fund and wealth managers</title>
+<meta name="description" content="Mutual fund back office, client app, billing, compliance, orders and an AI that knows your firm. One login. Every number, proven.">
+<meta name="theme-color" content="#F7F8FC">
+<meta property="og:title" content="Finance AI OS by Valuevade">
+<meta property="og:description" content="The AI operating system for mutual fund and wealth managers. One login. Every number, proven.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js');if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm');</script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4">
+<!-- Valuevade design system icons (24px grid, 1.5 stroke) -->
+<symbol id="vv-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+<symbol id="vv-arrow-left" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol>
+<symbol id="vv-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4M6 10l6-6 6 6"/></symbol>
+<symbol id="vv-arrow-up-right" viewBox="0 0 24 24"><path d="M6 18L18 6M8 6h10v10"/></symbol>
+<symbol id="vv-layers" viewBox="0 0 24 24"><path d="M12 2.5l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5M3 16.5l9 5 9-5"/></symbol>
+<symbol id="vv-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5S9.4 5.9 12 3.5z"/></symbol>
+<symbol id="vv-receipt" viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3z"/><path d="M9 8h6M9 12h6"/></symbol>
+<symbol id="vv-shield-check" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.4-3.2 7.8-8 9-4.8-1.2-8-4.6-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+<symbol id="vv-candlestick" viewBox="0 0 24 24"><path d="M7 3v3M7 18v3M17 4v3M17 17v3"/><rect x="5" y="6" width="4" height="12"/><rect x="15" y="7" width="4" height="10"/></symbol>
+<symbol id="vv-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="vv-bell" viewBox="0 0 24 24"><path d="M6 17v-6a6 6 0 0 1 12 0v6M4 17h16M10 20.5h4"/></symbol>
+<symbol id="vv-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></symbol>
+<symbol id="vv-trending-up" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+<symbol id="vv-file-text" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6V3z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="vv-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 19.5c0-3.2 2.9-5.2 6.5-5.2s6.5 2 6.5 5.2M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14.6c2.2.6 3.5 2.2 3.5 4.9"/></symbol>
+<symbol id="vv-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+<symbol id="vv-calculator" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18"/><rect x="8" y="6" width="8" height="4"/><path d="M8 14h2M14 14h2M8 18h2M14 18h2"/></symbol>
+<symbol id="vv-alert" viewBox="0 0 24 24"><path d="M12 3.5l9.5 17h-19l9.5-17z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.25" r="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="vv-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="vv-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" data-nav>
+  <div class="nav__inner">
+    <a class="nav__brand" href="#top" aria-label="Valuevade, back to top">
+      <img src="assets/img/valuevade-logo-navy.svg" alt="Valuevade" width="144" height="26">
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#overview">Overview</a>
+      <a href="#modules">Modules</a>
+      <a href="#proof">Proof</a>
+      <a href="#ai">AI brain</a>
+      <a href="#time">Time and cost</a>
+    </nav>
+    <a class="btn btn--md nav__cta" href="#demo">Book a demo<svg class="i" aria-hidden="true"><use href="#vv-arrow-up-right"/></svg></a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+      <span class="nav__menu-label">Menu</span>
+      <span class="nav__menu-icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
+  <div class="nav__progress" aria-hidden="true"><span data-progress></span></div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav class="menu__links" aria-label="Menu">
+    <a href="#overview"><span>01</span>Overview</a>
+    <a href="#modules"><span>02</span>Modules</a>
+    <a href="#proof"><span>03</span>Proof</a>
+    <a href="#ai"><span>05</span>AI brain</a>
+    <a href="#time"><span>07</span>Time and cost</a>
+    <a href="#demo"><span>08</span>Book a demo</a>
+  </nav>
+  <p class="menu__foot">Finance AI OS by Valuevade · Delhi</p>
+</div>
+
+<main id="main">
+
+  <!-- ============================================================ HERO -->
+  <section class="hero" id="top" aria-labelledby="hero-title" data-hero>
+    <div class="hero__sticky">
+      <!-- Scenery: an original render (tools/scene), in two layers so the near stone can sit in front of the product. -->
+      <img class="hero__back" data-scene-back src="assets/img/hero/scene-back.webp" alt="" width="2400" height="1500" fetchpriority="high" decoding="async">
+
+      <div class="container hero__text" data-hero-content>
+        <p class="eyebrow hero__eyebrow" data-intro><span class="eyebrow__dot" aria-hidden="true"></span>Finance AI OS</p>
+        <h1 class="hero__title" id="hero-title"><span class="hero__title-a" data-split>The AI operating system</span> <span class="hero__title-b" data-split>for mutual fund and wealth managers</span></h1>
+        <p class="hero__lead" data-intro>Mutual fund back office, client app, billing, compliance, orders and an AI that knows your firm. One login. Every number, proven.</p>
+      </div>
+
+      <figure class="hero__shot" data-shot>
+        <div class="hero__glass">
+          <div class="hero__view" data-shot-view>
+            <div class="dash" aria-hidden="true">
+              <aside class="dash__side">
+                <div class="dash__firm"><span class="dash__logo">EW</span><span class="dash__firm-name"><b>Example Wealth Advisors</b><small>Finance AI OS</small></span></div>
+                <div class="dash__search"><svg class="i"><use href="#vv-search"/></svg><span>Search clients, funds, folios</span><kbd>⌘K</kbd></div>
+                <p class="dash__label">Workspace</p>
+                <ul class="dash__nav">
+                  <li class="is-on"><svg class="i"><use href="#vv-trending-up"/></svg>Today</li>
+                  <li><svg class="i"><use href="#vv-users"/></svg>Clients<span>312</span></li>
+                  <li><svg class="i"><use href="#vv-layers"/></svg>Funds</li>
+                  <li><svg class="i"><use href="#vv-candlestick"/></svg>Orders<em>2</em></li>
+                  <li><svg class="i"><use href="#vv-receipt"/></svg>Billing</li>
+                  <li><svg class="i"><use href="#vv-file-text"/></svg>Reports</li>
+                  <li><svg class="i"><use href="#vv-shield-check"/></svg>Compliance</li>
+                </ul>
+                <p class="dash__label">View</p>
+                <ul class="dash__nav dash__nav--views">
+                  <li class="is-on"><i></i>Manager</li>
+                  <li><i></i>Client app</li>
+                </ul>
+                <div class="dash__me"><span class="dash__avatar">PN</span><span><b>Priya Nair</b><small>Example Wealth Advisors</small></span></div>
+              </aside>
+              <div class="dash__main">
+                <header class="dash__top">
+                  <p class="dash__crumb"><b>Today</b><span>30 Nov 2026</span></p>
+                  <div class="dash__ask"><i></i><span>Ask about any client or number</span><kbd>⌘J</kbd></div>
+                  <div class="dash__tools"><span class="dash__tag">Illustrative</span><span class="dash__bell"><svg class="i"><use href="#vv-bell"/></svg><i></i></span><span class="dash__avatar dash__avatar--sm">PN</span></div>
+                </header>
+                <div class="dash__body">
+                  <div class="dash__hello">
+                    <div><h3>Good morning, Priya</h3><p>What changed, what needs attention and where you can grow.</p></div>
+                    <p class="dash__seg"><span class="is-on">Firm</span><span>My clients</span></p>
+                  </div>
+                  <div class="dash__kpis">
+                    <div class="dash__kpi"><p>Assets under management</p><b>₹386 cr</b><span class="up">▲ 2.4% vs October</span></div>
+                    <div class="dash__kpi"><p>SIP book</p><b>₹74.2 L</b><span class="up">▲ 1.1% a month</span></div>
+                    <div class="dash__kpi"><p>To approve</p><b>6</b><span class="warn">2 urgent</span></div>
+                    <div class="dash__kpi"><p>Clients reviewed</p><b>312</b><span>this morning</span></div>
+                  </div>
+                  <div class="dash__grid">
+                    <section class="dash__card dash__chart">
+                      <header><p>Assets under management</p><span class="dash__range"><span>3M</span><span class="is-on">1Y</span><span>All</span></span></header>
+                      <div class="dash__plot">
+                        <p class="dash__y"><span style="top:14.3%">₹380 cr</span><span style="top:52.4%">₹340 cr</span><span style="top:90.5%">₹300 cr</span></p>
+                        <svg class="dash__bars" viewBox="0 0 560 150" preserveAspectRatio="none">
+                    <rect x="0.0" y="105.6" width="7.8" height="44.4" rx="1.5" style="--i:0"/>
+                    <rect x="10.8" y="104.2" width="7.8" height="45.8" rx="1.5" style="--i:1"/>
+                    <rect x="21.7" y="104.4" width="7.8" height="45.6" rx="1.5" style="--i:2"/>
+                    <rect x="32.5" y="98.6" width="7.8" height="51.4" rx="1.5" style="--i:3"/>
+                    <rect x="43.3" y="96.1" width="7.8" height="53.9" rx="1.5" style="--i:4"/>
+                    <rect x="54.1" y="98.3" width="7.8" height="51.7" rx="1.5" style="--i:5"/>
+                    <rect x="65.0" y="93.9" width="7.8" height="56.1" rx="1.5" style="--i:6"/>
+                    <rect x="75.8" y="91.8" width="7.8" height="58.2" rx="1.5" style="--i:7"/>
+                    <rect x="86.6" y="89.6" width="7.8" height="60.4" rx="1.5" style="--i:8"/>
+                    <rect x="97.4" y="88.4" width="7.8" height="61.6" rx="1.5" style="--i:9"/>
+                    <rect x="108.3" y="90.0" width="7.8" height="60.0" rx="1.5" style="--i:10"/>
+                    <rect x="119.1" y="85.4" width="7.8" height="64.6" rx="1.5" style="--i:11"/>
+                    <rect x="129.9" y="85.2" width="7.8" height="64.8" rx="1.5" style="--i:12"/>
+                    <rect x="140.8" y="86.7" width="7.8" height="63.3" rx="1.5" style="--i:13"/>
+                    <rect x="151.6" y="82.7" width="7.8" height="67.3" rx="1.5" style="--i:14"/>
+                    <rect x="162.4" y="81.3" width="7.8" height="68.7" rx="1.5" style="--i:15"/>
+                    <rect x="173.2" y="83.0" width="7.8" height="67.0" rx="1.5" style="--i:16"/>
+                    <rect x="184.1" y="81.5" width="7.8" height="68.5" rx="1.5" style="--i:17"/>
+                    <rect x="194.9" y="80.4" width="7.8" height="69.6" rx="1.5" style="--i:18"/>
+                    <rect x="205.7" y="85.0" width="7.8" height="65.0" rx="1.5" style="--i:19"/>
+                    <rect x="216.5" y="84.0" width="7.8" height="66.0" rx="1.5" style="--i:20"/>
+                    <rect x="227.4" y="85.6" width="7.8" height="64.4" rx="1.5" style="--i:21"/>
+                    <rect x="238.2" y="84.6" width="7.8" height="65.4" rx="1.5" style="--i:22"/>
+                    <rect x="249.0" y="80.2" width="7.8" height="69.8" rx="1.5" style="--i:23"/>
+                    <rect x="259.8" y="80.9" width="7.8" height="69.1" rx="1.5" style="--i:24"/>
+                    <rect x="270.7" y="76.3" width="7.8" height="73.7" rx="1.5" style="--i:25"/>
+                    <rect x="281.5" y="74.2" width="7.8" height="75.8" rx="1.5" style="--i:26"/>
+                    <rect x="292.3" y="73.0" width="7.8" height="77.0" rx="1.5" style="--i:27"/>
+                    <rect x="303.2" y="68.4" width="7.8" height="81.6" rx="1.5" style="--i:28"/>
+                    <rect x="314.0" y="69.8" width="7.8" height="80.2" rx="1.5" style="--i:29"/>
+                    <rect x="324.8" y="67.7" width="7.8" height="82.3" rx="1.5" style="--i:30"/>
+                    <rect x="335.6" y="67.2" width="7.8" height="82.8" rx="1.5" style="--i:31"/>
+                    <rect x="346.5" y="61.8" width="7.8" height="88.2" rx="1.5" style="--i:32"/>
+                    <rect x="357.3" y="60.0" width="7.8" height="90.0" rx="1.5" style="--i:33"/>
+                    <rect x="368.1" y="58.4" width="7.8" height="91.6" rx="1.5" style="--i:34"/>
+                    <rect x="378.9" y="57.3" width="7.8" height="92.7" rx="1.5" style="--i:35"/>
+                    <rect x="389.8" y="54.0" width="7.8" height="96.0" rx="1.5" style="--i:36"/>
+                    <rect x="400.6" y="54.5" width="7.8" height="95.5" rx="1.5" style="--i:37"/>
+                    <rect x="411.4" y="52.9" width="7.8" height="97.1" rx="1.5" style="--i:38"/>
+                    <rect x="422.2" y="50.8" width="7.8" height="99.2" rx="1.5" style="--i:39"/>
+                    <rect x="433.1" y="44.3" width="7.8" height="105.7" rx="1.5" style="--i:40"/>
+                    <rect x="443.9" y="43.3" width="7.8" height="106.7" rx="1.5" style="--i:41"/>
+                    <rect x="454.7" y="41.9" width="7.8" height="108.1" rx="1.5" style="--i:42"/>
+                    <rect x="465.6" y="40.1" width="7.8" height="109.9" rx="1.5" style="--i:43"/>
+                    <rect x="476.4" y="34.8" width="7.8" height="115.2" rx="1.5" style="--i:44"/>
+                    <rect x="487.2" y="35.6" width="7.8" height="114.4" rx="1.5" style="--i:45"/>
+                    <rect x="498.0" y="30.5" width="7.8" height="119.5" rx="1.5" style="--i:46"/>
+                    <rect x="508.9" y="25.9" width="7.8" height="124.1" rx="1.5" style="--i:47"/>
+                    <rect class="on" x="519.7" y="23.4" width="7.8" height="126.6" rx="1.5" style="--i:48"/>
+                    <rect class="on" x="530.5" y="19.7" width="7.8" height="130.3" rx="1.5" style="--i:49"/>
+                    <rect class="on" x="541.3" y="15.9" width="7.8" height="134.1" rx="1.5" style="--i:50"/>
+                    <rect class="on" x="552.2" y="12.9" width="7.8" height="137.1" rx="1.5" style="--i:51"/>
+                        </svg>
+                        <p class="dash__tip"><b>₹386 cr</b><span>30 Nov</span></p>
+                      </div>
+                      <p class="dash__x"><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span></p>
+                    </section>
+                    <section class="dash__card dash__brief">
+                      <header><p>Needs you</p><span class="dash__count">2</span></header>
+                      <div class="dash__item"><span class="dash__icon"><svg class="i"><use href="#vv-target"/></svg></span><div><b>Drift found · Mehta family</b><p>Equity at 58.2% against a 50% target. Tax-aware switch ready.</p></div><span class="dash__btn">Review</span></div>
+                      <div class="dash__item"><span class="dash__icon"><svg class="i"><use href="#vv-bell"/></svg></span><div><b>3 SIPs bounced yesterday</b><p>₹85,000 in all. Payment links drafted for each client.</p></div><span class="dash__btn">Send</span></div>
+                      <p class="dash__askbar"><span>Ask about any client or number</span><kbd>Ask</kbd></p>
+                    </section>
+                  </div>
+                  <section class="dash__card dash__orders">
+                    <header><p>Order batch · Kapoor family</p><span class="dash__ok"><svg class="i"><use href="#vv-check"/></svg>Approved with an OTP · Confirmed</span></header>
+                    <table>
+                      <thead><tr><th>Order</th><th>Platform</th><th>Amount (₹)</th><th>Status</th></tr></thead>
+                      <tbody>
+                        <tr><td>Switch: Kaveri Small Cap Fund → Northwind Corporate Bond Fund</td><td>BSE StAR MF</td><td>6,20,000</td><td><span class="dash__pill">Units allotted</span></td></tr>
+                        <tr><td>Switch: Meridian Large &amp; Mid Cap Fund → Aravalli Liquid Fund</td><td>BSE StAR MF</td><td>2,80,000</td><td><span class="dash__pill">Units allotted</span></td></tr>
+                      </tbody>
+                    </table>
+                  </section>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="visually-hidden">Illustrative: the Finance AI OS Today screen for a sample firm. Assets under management ₹386 crore, SIP book ₹74.2 lakh, six items to approve, and two that need attention: the Mehta family's equity has drifted to 58.2% against a 50% target, and three SIPs bounced yesterday.</figcaption>
+      </figure>
+
+      <img class="hero__front" data-scene-front src="assets/img/hero/scene-front.webp" alt="" width="2400" height="1500" decoding="async">
+
+      <a class="hero__more" href="#overview" data-intro><span>Scroll to explore</span><svg class="i" aria-hidden="true"><use href="#vv-arrow-right"/></svg></a>
+    </div>
+  </section>
+
+  <!-- ============================================================ 01 OVERVIEW -->
+  <section class="overview section" id="overview" aria-labelledby="overview-title">
+    <div class="container works" data-reveal>
+      <p class="works__label">Works with the systems you already use</p>
+      <ul class="works__list" role="list">
+        <li>CAMS</li><li>KFintech</li><li>NSDL</li><li>CDSL</li><li>AMFI</li><li>BSE StAR MF</li><li>NSE NMF II</li>
+      </ul>
+    </div>
+
+    <div class="container">
+      <p class="eyebrow" data-reveal><span class="eyebrow__num">01</span>Overview</p>
+      <h2 class="visually-hidden" id="overview-title">Your whole practice in one AI workspace</h2>
+      <p class="manifesto" data-manifesto>Finance AI OS is one operating system for mutual fund and wealth management firms. It runs your back office, gives every client an app in your brand, bills them, keeps you compliant and places their orders. An AI that knows your firm works across all of it.</p>
+    </div>
+
+    <div class="container spaces" data-spaces>
+      <div class="spaces__head">
+        <h3 class="h3" data-split>One login, two workspaces</h3>
+        <p class="muted" data-reveal>Every module reads and writes the same checked data, so a number is entered once and matches everywhere.</p>
+      </div>
+      <div class="spaces__grid">
+        <article class="space" data-reveal="clip">
+          <p class="space__kicker">For your team</p>
+          <h4 class="space__title">Manager workspace</h4>
+          <p class="space__text">Clients and families, portfolios, orders, rebalancing, billing, compliance, reports, alerts and AI.</p>
+          <ul class="chips"><li>RMs</li><li>Operations</li><li>Compliance</li><li>Partners</li></ul>
+        </article>
+        <article class="space space--core" data-theme="dark" data-reveal="clip">
+          <p class="space__kicker">At the centre</p>
+          <h4 class="space__title">One ledger, one AI</h4>
+          <p class="space__text">Every module reads and writes the same checked data, so a number is entered once and matches everywhere.</p>
+          <ul class="chips"><li>Back office</li><li>Billing</li><li>Compliance</li><li>Orders</li><li>AI</li></ul>
+        </article>
+        <article class="space" data-reveal="clip">
+          <p class="space__kicker">For each client</p>
+          <h4 class="space__title">Client app and website</h4>
+          <p class="space__text">In your brand: holdings, returns, statements, approvals, alerts and AI chat.</p>
+          <ul class="chips"><li>iPhone</li><li>Android</li><li>Web</li></ul>
+        </article>
+      </div>
+
+      <ol class="steps" data-steps>
+        <li class="steps__line" aria-hidden="true"><span data-steps-line></span></li>
+        <li class="step" data-reveal><span class="step__n">1</span><h4>Connect</h4><p>Bring in clients, registrar feeds, CAS and statements once. New data then flows in every day.</p></li>
+        <li class="step" data-reveal><span class="step__n">2</span><h4>Read and check</h4><p>AI reads every document. Code works out returns, tax and fees, and checks every number.</p></li>
+        <li class="step" data-reveal><span class="step__n">3</span><h4>Prepare</h4><p>Reports, invoices, rebalancing trades, orders and reminders are drafted for you.</p></li>
+        <li class="step" data-reveal><span class="step__n">4</span><h4>Approve</h4><p>Your team, and your client where needed, approves. Every step is logged.</p></li>
+      </ol>
+      <p class="footnote" data-reveal>RIA: investment adviser registered with SEBI, India’s market regulator. PMS: portfolio management services. CAS: consolidated account statement.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 02 MODULES (cylinder) -->
+  <section class="modules" id="modules" aria-labelledby="modules-title" data-drum-section>
+    <div class="modules__pin">
+      <div class="container modules__head">
+        <div>
+          <p class="eyebrow" data-reveal><span class="eyebrow__num">02</span>Twelve modules</p>
+          <h2 class="h2" id="modules-title" data-split>Everything your firm runs on, in one product</h2>
+        </div>
+        <p class="modules__sub muted" data-reveal>Twelve modules share one set of data, so nothing is typed twice and every number matches from the back office to the client’s phone.</p>
+      </div>
+
+      <div class="drum" data-drum role="region" aria-roledescription="carousel" aria-label="Twelve modules" tabindex="0">
+        <div class="drum__stage" data-drum-stage>
+          <div class="drum__ring" data-drum-ring>
+
+            <article class="mod" role="group" aria-roledescription="slide" aria-label="1 of 12: Mutual fund back office">
+              <div class="mod__face">
+                <div class="mod__top"><span class="mod__num">01</span><svg class="i" aria-hidden="true"><use href="#vv-layers"/></svg></div>
+                <div class="mini">
+                  <div class="mini__row"><span class="mini__title">Arcadia Flexi Cap Fund</span><span class="tag tag--ok">Matched</span></div>
+                  <div class="mini__fig">₹1,22,61,204</div>
+                  <div class="mini__meta">1,24,580.412 units × ₹98.42 · NAV 27 Nov 2026</div>
+                </div>
+                <h3 class="mod__title">Mutual fund back office</h3>
+                <p class="mod__text">Registrar feeds, CAS, NAVs, XIRR, SIPs and capital gains, updated every day.</p>
+              </div>
+              <div class="mod__back" aria-hidden="true"><span>01</span></div>
+            </article>
+
+            <article class="mod" role="group" aria-roledescription="slide" aria-label="2 of 12: Client website and app">
+              <div class="mod__face">
+                <div class="mod__top"><span class="mod__num">02</span><svg class="i" aria-hidden="true"><use href="#vv-globe"/></svg></div>
+                <div class="mini">
+                  <div class="mini__row"><span class="mini__title">Good morning, Neha</span><span class="tag tag--info">Your brand</span></div>
+                  <div class="mini__fig">₹82,46,310</div>
+                  <div class="mini__meta"><span class="gain">▲ +₹48,210 (+0.6%)</span> today</div>
+                </div>
+                <h3 class="mod__title">Client website and app</h3>
+                <p class="mod__text">Your brand on iPhone, Android and the web, with live portfolios.</p>
+              </div>
+              <div class="mod__back" aria-hidden="true"><span>02</span></div>
+            </article>
+
+            <article class="mod" role="group" aria-roledescription="slide" aria-label="3 of 12: Billing and GST">
+              <div class="mod__face">
+                <div class="mod__top"><span class="mod__num">03</span><svg class="i" aria-hidden="true"><use href="#vv-receipt"/></svg></div>
+                <div class="mini">
+                  <div class="mini__row"><span class="mini__title">Tax invoice</span><span class="tag tag--ok">Paid 4 Oct</span></div>
+                  <div class="mini__fig">₹1,24,918.35</div>
+                  <div class="mini__meta">INV/26-27/0142 · CGST and SGST at 9%</div>
+                </div>
+                <h3 class="mod__title">Billing and GST</h3>
+                <p class="mod__text">Fee and commission invoices with the right GST, sent and followed up.</p>
+              </div>
+              <div class="mod__back" aria-hidden="true"><span>03</span></div>
+            </article>
+
+            <article class="mod" role="group" aria-roledescription="slide" aria-label="4 of 12: Compliance, tax and CA reports">
+              <div class="mod__face">
+                <div class="mod__top"><span class="mod__num">04</span><svg class="i" aria-hidden="true"><use href="#vv-shield-check"/></svg></div>
+                <div class="mini">
+                  <div class="mini__row"><span class="mini__title">Capital gains · FY 2025-26</span><span class="tag tag--ok">Checked</span></div>
+                  <div class="mini__fig">₹1,12,557</div>
+                  <div class="mini__meta">Estimated tax · 46 FIFO lots · Schedule 112A ready</div>
+                </div>
+                <h3 class="mod__title">Compliance, tax and CA reports</h3>
+                <p class="mod__text">Capital gains, advance tax, CA packs and SEBI records, ready when asked.</p>
+              </div>
+              <div class="mod__back" aria-hidden="true"><span>04</span></div>
+            </article>
+
+            <article class="mod" role="group" aria-roledescription="slide" aria-label="5 of 12: BSE and NSE orders">
+              <div class="mod__face">
+                <div class="mod__top"><span class="mod__num">05</span><svg class="i" aria-hidden="true"><use href="#vv-candlestick"/></svg></div>
+                <div class="mini">
+                  <div class="mini__row"><span class="mini__title">Switch · BSE StAR MF</span><span class="tag tag--ok">Units allotted</span></div>
+                  <div class="mini__fig">₹6,20,000</div>
+                  <div class="mini__meta">Kaveri Small Cap → Northwind Corporate Bond</div>
+                </div>
+                <h3 class="mod__title">BSE and NSE orders</h3>
+                <p class="mod__text">Approved trades go to BSE StAR MF and NSE NMF II without retyping.</p>
+              </div>
+              <div class="mod__back" aria-hidden="true"><span>05</span></div>
+            </article>
+
+            <article class="mod" role="group" aria-roledescription="slide" aria-label="6 of 12: Portfolio rebalancing">
+              <div class="mod__face">
+                <div class="mod__top"><span class="mod__num">06</span><svg class="i" aria-hidden="true"><use href="#vv-target"/></svg></div>
+                <div class="mini">
+                  <div class="mini__row"><span class="mini__title">Mehta family · equity</span><span class="tag tag--warn">Drift</span></div>
+                  <div class="mini__fig">58.2% <small>target 50%</small></div>
+                  <div class="alloc" aria-hidden="true"><span style="width:58.2%"></span><i style="left:50%"></i></div>
+                </div>
+                <h3 class="mod__title">Portfolio rebalancing</h3>
+                <p class="mod__text">Drift against your model portfolios, with tax-aware trades proposed.</p>
+              </div>
+              <div class="mod__back" aria-hidden="true"><span>06</span></div>
+            </article>
+
+            <article class="mod" role="group" aria-roledescription="slide" aria-label="7 of 12: Alerts, reminders and emails">
+              <div class="mod__face">
+                <div class="mod__top"><span class="mod__num">07</span><svg class="i" aria-hidden="true"><use href="#vv-bell"/></svg></div>
+                <div class="mini mini--list">
+                  <div class="mini__row"><span>SIPs due tomorrow: 42 clients</span><span class="tag tag--ok">Sent</span></div>
+                  <div class="mini__row"><span>SIPs bounced: 3 clients</span><span class="tag tag--ok">Sent</span></div>
+                  <div class="mini__row"><span>Nominee missing: 9 folios</span><span class="tag tag--warn">Waiting</span></div>
+                </div>
+                <h3 class="mod__title">Alerts, reminders and emails</h3>
+                <p class="mod__text">SIP bounces, KYC, nominees, maturities and birthdays, handled on time.</p>
+              </div>
+              <div class="mod__back" aria-hidden="true"><span>07</span></div>
+            </article>
+
+            <article class="mod" role="group" aria-roledescription="slide" aria-label="8 of 12: Ask anything">
+              <div class="mod__face">
+                <div class="mod__top"><span class="mod__num">08</span><svg class="i" aria-hidden="true"><use href="#vv-search"/></svg></div>
+                <div class="mini mini--chat">
+                  <div class="bubble">Which clients’ SIPs bounced this month, and why?</div>
+                  <div class="mini__meta"><span class="tag tag--info">Fact</span> Source: registrar feeds, 28 Nov 2026</div>
+                </div>
+                <h3 class="mod__title">Ask anything</h3>
+                <p class="mod__text">Plain-English questions about any client, scheme or number, answered with proof.</p>
+              </div>
+              <div class="mod__back" aria-hidden="true"><span>08</span></div>
+            </article>
+
+            <article class="mod" role="group" aria-roledescription="slide" aria-label="9 of 12: AI brain">
+              <div class="mod__face">
+                <div class="mod__top"><span class="mod__num">09</span><svg class="i" aria-hidden="true"><use href="#vv-trending-up"/></svg></div>
+                <div class="mini">
+                  <div class="mini__row"><span class="mini__title">Opportunity</span><span class="tag tag--info">41 families</span></div>
+                  <div class="mini__fig">₹9.6 crore</div>
+                  <div class="mini__meta">Idle in savings accounts. Proposals drafted for each RM.</div>
+                </div>
+                <h3 class="mod__title">AI brain</h3>
+                <p class="mod__text">Insights on every client and the whole firm, with what to improve next.</p>
+              </div>
+              <div class="mod__back" aria-hidden="true"><span>09</span></div>
+            </article>
+
+            <article class="mod" role="group" aria-roledescription="slide" aria-label="10 of 12: Reports and reviews">
+              <div class="mod__face">
+                <div class="mod__top"><span class="mod__num">10</span><svg class="i" aria-hidden="true"><use href="#vv-file-text"/></svg></div>
+                <div class="mini mini--list">
+                  <div class="mini__row"><span>Client review pack</span><span class="ext">PPT</span></div>
+                  <div class="mini__row"><span>Capital gains statement</span><span class="ext">PDF</span></div>
+                  <div class="mini__row"><span>CA pack, all clients</span><span class="ext">XLS</span></div>
+                </div>
+                <h3 class="mod__title">Reports and reviews</h3>
+                <p class="mod__text">Client reviews, decks and Excel models, built in your template.</p>
+              </div>
+              <div class="mod__back" aria-hidden="true"><span>10</span></div>
+            </article>
+
+            <article class="mod" role="group" aria-roledescription="slide" aria-label="11 of 12: Clients, families and CRM">
+              <div class="mod__face">
+                <div class="mod__top"><span class="mod__num">11</span><svg class="i" aria-hidden="true"><use href="#vv-users"/></svg></div>
+                <div class="mini">
+                  <div class="mini__row"><span class="mini__title">Mehta family</span><span class="tag tag--info">4 to act on</span></div>
+                  <div class="mini__fig mini__fig--sm">4 members · 23 folios</div>
+                  <div class="mini__meta">RM Priya Nair · last review in April</div>
+                </div>
+                <h3 class="mod__title">Clients, families and CRM</h3>
+                <p class="mod__text">Families, leads, tasks, notes and documents in one place.</p>
+              </div>
+              <div class="mod__back" aria-hidden="true"><span>11</span></div>
+            </article>
+
+            <article class="mod" role="group" aria-roledescription="slide" aria-label="12 of 12: Proof and audit trail">
+              <div class="mod__face">
+                <div class="mod__top"><span class="mod__num">12</span><svg class="i" aria-hidden="true"><use href="#vv-check"/></svg></div>
+                <div class="mini mini--list mini--log">
+                  <div class="mini__row"><span class="t">4:12 pm</span><span>Priya Nair approved the rebalance</span></div>
+                  <div class="mini__row"><span class="t">4:15 pm</span><span>Arjun Kapoor approved with an OTP</span></div>
+                  <div class="mini__row"><span class="t">4:16 pm</span><span>Two switch orders sent to BSE</span></div>
+                </div>
+                <h3 class="mod__title">Proof and audit trail</h3>
+                <p class="mod__text">Every number links to its source. Every action is logged.</p>
+              </div>
+              <div class="mod__back" aria-hidden="true"><span>12</span></div>
+            </article>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="container modules__foot">
+        <p class="modules__count" aria-live="polite"><span class="modules__now" data-drum-now>01</span><span class="modules__of">/ 12</span><span class="modules__name" data-drum-name>Mutual fund back office</span></p>
+        <div class="modules__bar" aria-hidden="true"><span data-drum-bar></span></div>
+        <div class="modules__ctrl">
+          <span class="modules__hint">Scroll or drag to turn</span>
+          <button class="icon-btn" type="button" data-drum-prev aria-label="Previous module"><svg class="i" aria-hidden="true"><use href="#vv-arrow-left"/></svg></button>
+          <button class="icon-btn" type="button" data-drum-next aria-label="Next module"><svg class="i" aria-hidden="true"><use href="#vv-arrow-right"/></svg></button>
+        </div>
+      </div>
+      <p class="container footnote modules__note">Snippets show sample data for a fictional firm. Illustrative.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 03 PROOF (click path reveal) -->
+  <section class="proof section" id="proof" aria-labelledby="proof-title">
+    <div class="container proof__head">
+      <p class="eyebrow" data-reveal><span class="eyebrow__num">03</span>Proof</p>
+      <h2 class="display" id="proof-title" data-split>Every number, proven.</h2>
+      <p class="proof__lead muted" data-reveal>Returns, tax and fees come from exact code, never a guess. Select a figure to trace it back to the feed row, the statement or the calculation behind it.</p>
+    </div>
+
+    <div class="container proof__stage" data-proof>
+      <svg class="proof__wire" aria-hidden="true" data-proof-svg>
+        <path class="proof__path-bg" data-proof-bg/>
+        <path class="proof__path" data-proof-path/>
+        <circle class="proof__dot proof__dot--a" r="4" data-proof-a/>
+        <circle class="proof__dot proof__dot--b" r="4" data-proof-b/>
+      </svg>
+
+      <article class="client" data-reveal="clip">
+        <header class="client__head">
+          <div>
+            <p class="client__name">Mehta family</p>
+            <p class="client__meta">4 members · 23 folios · RM Priya Nair</p>
+          </div>
+          <span class="tag tag--neutral">Illustrative</span>
+        </header>
+        <div class="client__figs" role="group" aria-label="Figures. Select one to see its proof.">
+          <button class="fig is-active" type="button" data-fig="value" aria-pressed="true" aria-controls="src-value">
+            <span class="fig__label">Current value</span>
+            <span class="fig__num">₹6,57,45,820</span>
+            <span class="fig__meta"><span class="gain">▲ +0.4%</span> today</span>
+            <span class="fig__hint" aria-hidden="true"><svg class="i"><use href="#vv-arrow-up-right"/></svg></span>
+          </button>
+          <button class="fig" type="button" data-fig="gain" aria-pressed="false" aria-controls="src-gain">
+            <span class="fig__label">Gain</span>
+            <span class="fig__num">₹1,86,25,820</span>
+            <span class="fig__meta"><span class="gain">▲ +39.5%</span> since Apr 2014</span>
+            <span class="fig__hint" aria-hidden="true"><svg class="i"><use href="#vv-arrow-up-right"/></svg></span>
+          </button>
+          <button class="fig" type="button" data-fig="xirr" aria-pressed="false" aria-controls="src-xirr">
+            <span class="fig__label">XIRR</span>
+            <span class="fig__num">14.2%</span>
+            <span class="fig__meta">a year</span>
+            <span class="fig__hint" aria-hidden="true"><svg class="i"><use href="#vv-arrow-up-right"/></svg></span>
+          </button>
+          <button class="fig" type="button" data-fig="drift" aria-pressed="false" aria-controls="src-drift">
+            <span class="fig__label">Equity</span>
+            <span class="fig__num">58.2%</span>
+            <span class="fig__meta">against a 50% target</span>
+            <span class="fig__hint" aria-hidden="true"><svg class="i"><use href="#vv-arrow-up-right"/></svg></span>
+          </button>
+        </div>
+        <footer class="client__foot">Sample data. NAV as of 27 Nov 2026. Names are fictional.</footer>
+      </article>
+
+      <div class="sources" data-sources aria-live="polite">
+        <div class="src is-active" id="src-value" data-src="value" role="region" aria-label="Proof for current value">
+          <div class="src__head">
+            <span class="src__type"><svg class="i" aria-hidden="true"><use href="#vv-layers"/></svg>Data rows</span>
+            <span class="tag tag--ok">Checked</span>
+          </div>
+          <p class="src__title">23 folios at the latest NAV</p>
+          <div class="table-wrap">
+            <table class="ptable">
+              <thead><tr><th scope="col">Scheme</th><th scope="col">Units</th><th scope="col">NAV (₹)</th><th scope="col">Value (₹)</th></tr></thead>
+              <tbody>
+                <tr><td>Arcadia Flexi Cap Fund</td><td>1,24,580.412</td><td>98.42</td><td>1,22,61,204</td></tr>
+                <tr><td>Meridian Large &amp; Mid Cap Fund</td><td>58,214.006</td><td>312.65</td><td>1,82,00,609</td></tr>
+                <tr><td>Kaveri Small Cap Fund</td><td>41,902.550</td><td>186.20</td><td>78,02,255</td></tr>
+                <tr><td>Northwind Corporate Bond Fund</td><td>2,10,450.118</td><td>31.84</td><td>67,00,732</td></tr>
+                <tr><td>Aravalli Liquid Fund</td><td>1,812.344</td><td>4,186.55</td><td>75,87,469</td></tr>
+                <tr class="ptable__more"><td>18 more folios</td><td></td><td></td><td>1,31,93,551</td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row">Current value</th><td></td><td></td><td>6,57,45,820</td></tr></tfoot>
+            </table>
+          </div>
+          <p class="src__foot">Sources: AMFI daily NAVs, 27 Nov 2026 · CAMS and KFintech feeds</p>
+        </div>
+
+        <div class="src" id="src-gain" data-src="gain" role="region" aria-label="Proof for gain">
+          <div class="src__head">
+            <span class="src__type"><svg class="i" aria-hidden="true"><use href="#vv-calculator"/></svg>Calculation</span>
+            <span class="tag tag--ok">Checked</span>
+          </div>
+          <p class="src__title">Gain since April 2014</p>
+          <dl class="calc">
+            <div><dt>Current value</dt><dd>₹6,57,45,820</dd></div>
+            <div><dt>Invested since Apr 2014</dt><dd>−₹4,71,20,000</dd></div>
+            <div class="calc__total"><dt>Gain</dt><dd>₹1,86,25,820</dd></div>
+            <div><dt>Gain as a share of invested</dt><dd>+39.5%</dd></div>
+          </dl>
+          <p class="src__foot">Invested amount: purchases and SIPs from CAMS and KFintech feeds. Worked out by code, not by AI.</p>
+        </div>
+
+        <div class="src" id="src-xirr" data-src="xirr" role="region" aria-label="Proof for XIRR">
+          <div class="src__head">
+            <span class="src__type"><svg class="i" aria-hidden="true"><use href="#vv-calculator"/></svg>Calculation</span>
+            <span class="tag tag--ok">Checked</span>
+          </div>
+          <p class="src__title">XIRR, solved by exact code</p>
+          <p class="formula" aria-label="Sum of each cash flow divided by one plus r, raised to its days over 365, equals zero">Σ CF<sub>t</sub> ÷ (1 + r)<sup>(t − t<sub>0</sub>) ÷ 365</sup> = 0</p>
+          <dl class="calc">
+            <div><dt>Cash flows</dt><dd>Every SIP, purchase and switch since Apr 2014, dated to the day</dd></div>
+            <div><dt>End value</dt><dd>₹6,57,45,820 on 27 Nov 2026</dd></div>
+            <div class="calc__total"><dt>r</dt><dd>14.2% a year</dd></div>
+          </dl>
+          <p class="src__foot">Source: CAMS and KFintech transaction feeds.</p>
+        </div>
+
+        <div class="src" id="src-drift" data-src="drift" role="region" aria-label="Proof for equity drift">
+          <div class="src__head">
+            <span class="src__type"><svg class="i" aria-hidden="true"><use href="#vv-target"/></svg>Model check</span>
+            <span class="tag tag--warn">Needs review</span>
+          </div>
+          <p class="src__title">Drift against your model portfolio</p>
+          <div class="alloc alloc--lg" aria-hidden="true"><span style="width:58.2%"></span><i style="left:50%"></i><b style="left:50%">Target 50%</b></div>
+          <dl class="calc">
+            <div><dt>Equity now</dt><dd>58.2%</dd></div>
+            <div><dt>Switch proposed to debt funds</dt><dd>₹53,90,000</dd></div>
+            <div class="calc__total"><dt>Estimated tax, using four yearly exemptions</dt><dd>₹1,06,250</dd></div>
+          </dl>
+          <p class="src__foot">Nothing moves until the client approves with an OTP in the app.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 04 RULES -->
+  <section class="rules section" aria-labelledby="rules-title">
+    <div class="container">
+      <div class="rules__head">
+        <p class="eyebrow" data-reveal><span class="eyebrow__num">04</span>Principles</p>
+        <h2 class="h2" id="rules-title" data-split>Three rules behind everything</h2>
+      </div>
+      <ol class="rules__list">
+        <li class="rule" data-rule>
+          <span class="rule__word" aria-hidden="true"><span>AI</span></span>
+          <div class="rule__body">
+            <h3 class="rule__role"><span class="visually-hidden">AI: </span>Reads and writes</h3>
+            <p>Statements, scans and questions go in. Answers, reports and emails come out.</p>
+          </div>
+        </li>
+        <li class="rule" data-rule>
+          <span class="rule__word" aria-hidden="true"><span>Code</span></span>
+          <div class="rule__body">
+            <h3 class="rule__role"><span class="visually-hidden">Code: </span>Calculates and checks</h3>
+            <p>Returns, tax, fees and orders come from exact code. Never a guess.</p>
+          </div>
+        </li>
+        <li class="rule" data-rule>
+          <span class="rule__word" aria-hidden="true"><span>People</span></span>
+          <div class="rule__body">
+            <h3 class="rule__role"><span class="visually-hidden">People: </span>Approve</h3>
+            <p>Nothing reaches a client, an exchange or a regulator without a person’s sign-off.</p>
+          </div>
+        </li>
+      </ol>
+      <aside class="verify" data-reveal="clip">
+        <span class="verify__badge"><svg class="i" aria-hidden="true"><use href="#vv-alert"/></svg>Can’t verify</span>
+        <p><strong>One simple rule.</strong> AI never makes up a number that goes into a report. If it cannot find or confirm a figure, it says “Can’t verify” instead of guessing.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============================================================ 05 AI (dark, circle reveal) -->
+  <section class="ai" id="ai" data-theme="dark" aria-labelledby="ai-title" data-ai>
+    <div class="ai__inner" data-ai-inner>
+      <div class="container">
+        <div class="ai__head">
+          <p class="eyebrow" data-reveal><span class="eyebrow__num">05</span>AI brain</p>
+          <h2 class="h2 ai__title" id="ai-title" data-split>General AI knows the internet. Ours knows your firm.</h2>
+          <p class="ai__lead" data-reveal>Each morning it reviews every client and the firm as a whole, then tells you what changed, what needs attention and where you can grow. Ask it anything, in plain English.</p>
+        </div>
+
+        <div class="ai__grid">
+          <div class="chat" data-reveal="clip" data-chat>
+            <div class="chat__bar"><span class="chat__url">app.valuevade.com/ask</span><span class="chat__who">Sees: all clients</span></div>
+            <div class="chat__body">
+              <p class="msg msg--q" data-chat-q>Which clients’ SIPs bounced this month, and why?</p>
+              <div class="msg msg--a" data-chat-a>
+                <p class="msg__meta"><span class="tag tag--info">Fact</span>Source: registrar feeds, 28 Nov 2026</p>
+                <p class="msg__text" data-chat-text>7 clients missed SIPs worth ₹2,85,000 in November 2026. Four had too little balance in the bank and three had mandates that expired.</p>
+                <table class="mtable">
+                  <thead><tr><th scope="col">Client</th><th scope="col">SIP (₹)</th><th scope="col">Reason</th></tr></thead>
+                  <tbody>
+                    <tr><td>Vikram Shah</td><td>40,000</td><td>Low balance</td></tr>
+                    <tr><td>Anita Rao</td><td>50,000</td><td>Mandate expired</td></tr>
+                    <tr><td>Sameer Khan</td><td>25,000</td><td>Low balance</td></tr>
+                    <tr><td>4 more clients</td><td>1,70,000</td><td></td></tr>
+                  </tbody>
+                </table>
+                <p class="msg__actions"><span>Send payment links to 4</span><span>Renew 3 mandates</span><span>Create tasks for RMs</span></p>
+              </div>
+            </div>
+            <div class="chat__input"><span>Ask about any client, scheme or number</span><svg class="i" aria-hidden="true"><use href="#vv-arrow-up"/></svg></div>
+          </div>
+
+          <div class="insights" data-reveal="clip">
+            <div class="insights__head"><span>Your firm · November 2026</span><span class="insights__time">Updated 7:00 am</span></div>
+            <div class="kpis">
+              <div class="kpi"><span class="kpi__k">Assets under management</span><span class="kpi__v">₹386 crore</span><span class="kpi__d"><span class="gain">▲ +2.4%</span> vs October</span></div>
+              <div class="kpi"><span class="kpi__k">SIP book</span><span class="kpi__v">₹74.2 lakh</span><span class="kpi__d"><span class="gain">▲ +1.1%</span> a month</span></div>
+              <div class="kpi"><span class="kpi__k">Net inflows</span><span class="kpi__v">₹5.8 crore</span><span class="kpi__d">in November</span></div>
+              <div class="kpi"><span class="kpi__k">Clients</span><span class="kpi__v">312</span><span class="kpi__d">in 100 families</span></div>
+            </div>
+            <p class="insights__sub">Areas to improve <span>Ranked by money at stake</span></p>
+            <ol class="improve">
+              <li><span>18 families have not had a review in six months.</span><b>₹74 crore <small>of AUM</small></b></li>
+              <li><span>SIP book grew 1.1% this month, down from 2.6% in October.</span><b>11 SIPs <small>stopped</small></b></li>
+              <li><span>Three families hold 31% of AUM.</span><b>₹120 crore <small>with 3 families</small></b></li>
+              <li><span>Client requests take 2.4 days to answer on average.</span><b>37 <small>open over 2 days</small></b></li>
+            </ol>
+            <p class="opp"><svg class="i" aria-hidden="true"><use href="#vv-trending-up"/></svg><span><strong>Opportunity:</strong> ₹9.6 crore sits idle in savings accounts across 41 families. Proposals are drafted for each RM to review.</span></p>
+          </div>
+        </div>
+
+        <ul class="facts">
+          <li data-reveal><h3>Tuned for Indian finance</h3><p>Knows SEBI and AMFI rules, Indian tax, CAS and registrar formats, folios and ARNs, crore and lakh.</p></li>
+          <li data-reveal><h3>The best model for each job</h3><p>Each task goes to the model that does it best: GPT, Claude, Gemini or others. Exact code does the maths.</p></li>
+          <li data-reveal><h3>Private by design</h3><p>Your data is never used to train AI models. Every question is logged.</p></li>
+        </ul>
+        <p class="footnote ai__note">Illustrative conversation and insights with sample data for a fictional firm. AUM: assets under management. GPT, Claude and Gemini belong to OpenAI, Anthropic and Google; Valuevade is not affiliated with them.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 06 CLIENT APP -->
+  <section class="app section" id="client-app" aria-labelledby="app-title">
+    <div class="container app__grid">
+      <div class="app__copy">
+        <p class="eyebrow" data-reveal><span class="eyebrow__num">06</span>Client website and app</p>
+        <h2 class="h2" id="app-title" data-split>Your brand in every client’s pocket</h2>
+        <p class="muted app__lead" data-reveal>Give every client a modern app and website with your name, logo and colours, not ours. A polished app tells clients your firm is careful and current, and gives them a reason to come back.</p>
+        <ul class="ticks">
+          <li data-reveal>Your logo, colours and domain throughout</li>
+          <li data-reveal>Apps for iPhone and Android, plus a client website</li>
+          <li data-reveal>Live holdings, XIRR, goals and capital gains</li>
+          <li data-reveal>Start, pause or top up SIPs in a few taps</li>
+          <li data-reveal>Approve rebalancing and orders with an OTP</li>
+          <li data-reveal>AI chat that answers from the client’s own portfolio</li>
+        </ul>
+        <div class="swatches" data-reveal role="radiogroup" aria-label="Preview the app in a firm colour">
+          <span class="swatches__label">Try a firm colour</span>
+          <button type="button" role="radio" aria-checked="true" class="swatch is-on" data-swatch="#1B2452" style="--sw:#1B2452" aria-label="Navy"></button>
+          <button type="button" role="radio" aria-checked="false" class="swatch" data-swatch="#067A73" style="--sw:#067A73" aria-label="Teal"></button>
+          <button type="button" role="radio" aria-checked="false" class="swatch" data-swatch="#9A5B0E" style="--sw:#9A5B0E" aria-label="Amber"></button>
+          <button type="button" role="radio" aria-checked="false" class="swatch" data-swatch="#8E2F5E" style="--sw:#8E2F5E" aria-label="Plum"></button>
+        </div>
+      </div>
+
+      <div class="app__visual" data-phone-wrap>
+        <div class="phone" data-phone aria-label="Client app, sample screen" role="img">
+          <div class="phone__screen">
+            <div class="phone__status"><span>9:41</span><span class="phone__island"></span><span class="phone__sys"><i></i><i></i><i></i></span></div>
+            <div class="phone__app">
+              <div class="pa__top"><span class="pa__logo">YF</span><span class="pa__firm">Your firm</span><span class="pa__bell"><svg class="i"><use href="#vv-bell"/></svg></span></div>
+              <p class="pa__hello">Good morning, Neha</p>
+              <p class="pa__k">Portfolio value</p>
+              <p class="pa__v">₹82,46,310</p>
+              <p class="pa__d"><span class="gain">▲ +₹48,210 (+0.6%)</span> today</p>
+              <div class="pa__row"><div><span>Invested</span><b>₹61,20,000</b></div><div><span>XIRR</span><b>13.8%</b></div></div>
+              <div class="pa__card">
+                <p class="pa__card-k">Needs your approval</p>
+                <p class="pa__card-t">Rebalance proposal from Priya</p>
+                <p class="pa__card-s">Move ₹3,40,000 from small cap to debt funds</p>
+                <span class="pa__btn">Review and approve</span>
+              </div>
+              <div class="pa__list">
+                <div><span>Next SIP</span><b>₹25,000 · 5 Dec 2026</b></div>
+                <div><span>Retirement in 2042</span><b>64% funded</b><em><i style="width:64%"></i></em></div>
+              </div>
+            </div>
+            <div class="phone__tabs"><span class="on">Home</span><span>Portfolio</span><span>Invest</span><span>Reports</span><span>Ask</span></div>
+          </div>
+        </div>
+        <p class="footnote app__note">Illustrative screen with sample data.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 07 TIME AND COST -->
+  <section class="time section" id="time" aria-labelledby="time-title">
+    <div class="container">
+      <div class="time__head">
+        <p class="eyebrow" data-reveal><span class="eyebrow__num">07</span>Time and cost</p>
+        <h2 class="h2" id="time-title" data-split>The same work in 222 hours a quarter, not 1,380</h2>
+        <p class="muted time__lead" data-reveal>A sample firm: Example Wealth Advisors, with 100 client families, 4 relationship managers, 2 operations analysts and 1 compliance and tax person. Finance AI OS does the routine work; the team reviews what is flagged and approves.</p>
+      </div>
+
+      <dl class="stats">
+        <div class="stat" data-reveal><dt>Routine work: 1,380 h down to 222 h a quarter</dt><dd><span data-count="-84" data-format="pct">−84%</span></dd></div>
+        <div class="stat" data-reveal><dt>A year of team time freed, at ₹750 an hour</dt><dd><span data-count="34.7" data-format="lakh">₹34.7 lakh</span></dd></div>
+        <div class="stat" data-reveal><dt>More families per team, kept conservative</dt><dd><span>~3×</span></dd></div>
+        <div class="stat" data-reveal><dt>For quarterly reports, instead of 3 weeks</dt><dd><span>2–3 days</span></dd></div>
+      </dl>
+
+      <div class="compare" data-compare>
+        <div class="compare__top">
+          <p class="compare__title">Hours a quarter, by task</p>
+          <p class="compare__total"><span data-compare-total>1,380</span> h <span class="compare__state" data-compare-state>before</span></p>
+        </div>
+        <div class="compare__body">
+          <ul class="compare__labels" aria-hidden="true">
+            <li>Collecting and chasing statements</li>
+            <li>Retyping data</li>
+            <li>Checks and reconciliation</li>
+            <li>AIF notices</li>
+            <li>Rebalancing reviews</li>
+            <li>Orders and confirmations</li>
+            <li>Quarterly reports and decks</li>
+            <li>Meeting prep and notes</li>
+            <li>Compliance, SEBI and tax</li>
+          </ul>
+          <div class="compare__track" data-compare-track>
+            <div class="compare__layer compare__layer--before" aria-hidden="true" data-layer-before></div>
+            <div class="compare__layer compare__layer--after" aria-hidden="true" data-layer-after></div>
+            <div class="compare__handle" data-compare-handle aria-hidden="true"><span class="compare__grip"><svg class="i"><use href="#vv-chevron-left"/></svg><svg class="i"><use href="#vv-chevron-right"/></svg></span><span class="compare__tag compare__tag--l">With Finance AI OS</span><span class="compare__tag compare__tag--r">Before</span></div>
+            <input class="compare__range" type="range" min="0" max="100" step="0.1" value="0" aria-label="Compare hours before and with Finance AI OS" data-compare-range>
+          </div>
+        </div>
+        <table class="visually-hidden">
+          <caption>Hours a quarter by task, before and with Finance AI OS</caption>
+          <thead><tr><th scope="col">Task</th><th scope="col">Before</th><th scope="col">With Finance AI OS</th></tr></thead>
+          <tbody data-compare-table></tbody>
+        </table>
+      </div>
+      <p class="footnote" data-reveal>Illustrative estimate for a sample firm, not measured results. Assumptions: 13 weeks a quarter, 528 working hours per person a quarter, blended team cost of ₹750 an hour. Savings are shown before Valuevade’s subscription. Capacity is kept at about 3× rather than the full 6× because client meetings stay with people. We measure your real numbers in a pilot.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 08 CTA -->
+  <section class="cta" id="demo" aria-labelledby="cta-title">
+    <div class="container cta__grid">
+      <div class="cta__copy">
+        <p class="eyebrow" data-reveal><span class="eyebrow__num">08</span>Next step</p>
+        <h2 class="display" id="cta-title" data-split>Book a free demo</h2>
+        <p class="cta__lead" data-reveal>We will show Finance AI OS on the kind of clients, statements and reports your team handles. If it fits, run a free pilot on one quarter of anonymised data, and we will measure your real time savings together.</p>
+        <div class="cta__actions" data-reveal>
+          <a class="btn btn--primary btn--lg" href="https://valuevade.com">Book a demo at valuevade.com<svg class="i" aria-hidden="true"><use href="#vv-arrow-up-right"/></svg></a>
+        </div>
+        <ol class="cta__steps">
+          <li data-reveal><span>01</span><b>Demo</b>A walkthrough on sample data like yours.</li>
+          <li data-reveal><span>02</span><b>Free pilot</b>One quarter of your anonymised statements.</li>
+          <li data-reveal><span>03</span><b>Your numbers</b>Your real hours and costs, before and after.</li>
+        </ol>
+        <p class="cta__founder" data-reveal><span class="cta__avatar" aria-hidden="true">AA</span><span><b>Arnav Aggarwal</b>Founder, Valuevade · Delhi</span></p>
+      </div>
+      <div class="cta__art" data-reveal="clip" aria-hidden="true">
+        <div class="cta__lattice"></div>
+        <img src="assets/img/valuevade-3d-mark-1400.png" alt="" width="1400" height="1216" loading="lazy" decoding="async" data-mark>
+      </div>
+    </div>
+    <div class="container">
+      <aside class="know" data-reveal>
+        <p class="know__t">Good to know</p>
+        <p>Finance AI OS is early-stage and not yet independently certified, so demos and pilots use sample or anonymised data. Orders go out only under your firm’s own BSE StAR MF, NSE NMF II or broker access. Time and cost figures on this page are illustrative estimates for a sample firm. We confirm exactly what is ready for you in the demo.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <div class="foot__top">
+      <div class="foot__col">
+        <p class="foot__k">Built for</p>
+        <ul class="foot__aud"><li>Mutual fund distributors</li><li>SEBI RIAs</li><li>Wealth managers</li><li>PMS firms</li><li>Family offices</li></ul>
+      </div>
+      <div class="foot__col">
+        <p class="foot__k">On this page</p>
+        <ul class="foot__nav"><li><a href="#overview">Overview</a></li><li><a href="#modules">Modules</a></li><li><a href="#proof">Proof</a></li><li><a href="#ai">AI brain</a></li><li><a href="#time">Time and cost</a></li></ul>
+      </div>
+      <div class="foot__col">
+        <p class="foot__k">Contact</p>
+        <ul class="foot__nav"><li><a href="https://valuevade.com">valuevade.com</a></li><li>Delhi, India</li></ul>
+      </div>
+    </div>
+    <div class="foot__mark" data-wordmark>
+      <img src="assets/img/valuevade-wordmark-navy.svg" alt="Valuevade" width="2774" height="433" loading="lazy">
+    </div>
+    <div class="foot__legal">
+      <p>GPT, Claude, Gemini, BSE StAR MF, NSE NMF II, CAMS, KFintech, NSDL, CDSL and AMFI belong to their owners. Valuevade is not affiliated with any organisation named. Scheme, client and firm names on this page are fictional, and every figure is sample data.</p>
+      <p>© 2026 Valuevade</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
