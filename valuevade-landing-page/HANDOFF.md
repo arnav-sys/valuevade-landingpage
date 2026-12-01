@@ -48,17 +48,19 @@ Do not invent contact details (email, phone, address, booking links). The page d
 
 ## How it must behave (check after integrating)
 
-Compare with `screenshots/`: `desktop-full-page.png` (1440 x 900, 20 scroll positions), `phone-full-page.png` (390 x 844, the same positions), `hero-desktop-1440x900.png`, `hero-desktop-scrolled.png` (the hero after scrolling) and `hero-phone-390x844.png`.
+Compare with `screenshots/`: `desktop-full-page.png` (1440 x 900, 27 scroll positions), `phone-full-page.png` (390 x 844, the same positions), `problem-desktop-1440x900.png` and `product-desktop-1440x900.png` (the two new sections), `hero-desktop-1440x900.png`, `hero-desktop-scrolled.png` (the hero after scrolling) and `hero-phone-390x844.png`.
 
-- **Hero:** a centred two-tone headline (first line grey, second navy) over stones in mist. Underneath is the "Today" screen of the product in a glass frame; it is HTML, not an image. The near stone overlaps the frame's right edge. Scrolling pins the hero: the headline fades away, the screen rises into full view and the stones drift apart. Moving the mouse shifts the scenery slightly. "Scroll to explore" goes to the overview.
-- **01 Overview:** a "Works with" strip; the paragraph lights up word by word as you scroll; three cards wipe in; a line draws through the four steps.
-- **02 Modules:** a 3D cylinder of 12 cards. It turns with scroll and can also be dragged, stepped with the arrow buttons or moved with the arrow keys.
-- **03 Proof:** clicking a figure on the client card draws a line to its source, and the source panel wipes open.
-- **05 AI:** the dark band opens as a growing circle, and the chat types its answer.
-- **06 Client app:** the phone tilts with scroll, and the colour swatches recolour it.
-- **07 Time and cost:** the figures count up; the before/after slider sweeps and can be dragged or moved with the keyboard.
+- **Hero:** a centred two-tone headline (first line grey, second navy) over stones in mist. Underneath is the "Today" screen of the product in a glass frame; it is HTML, not an image. The near stone overlaps the frame's right edge. Scrolling pins the hero: the headline fades away, the screen rises into full view and the stones drift apart. Moving the mouse shifts the scenery slightly. "Scroll to explore" goes to the problem section.
+- **01 The problem** (brochure page 2): five pain cards and a dark "The result" card wipe in. Then the screen pins: nine small tool windows float apart in 3D, scrolling flies them together into one deck, the big counter drops from 9 to 1, and the navy "Finance AI OS" card takes their place.
+- **02 The product** (brochure page 3): the five parts with their bullets. On wide screens a 3D stack of five slabs sits beside them and stays in view; the slabs spread apart as the section comes in, and the part you are reading slides out of the stack. On tablets and phones the stack sits above the parts. The section ends with the dark "And one clean, premium, modern interface" band.
+- **03 Overview:** a "Works with" strip; the paragraph lights up word by word as you scroll; three cards wipe in; a line draws through the four steps.
+- **04 Modules:** a 3D cylinder of 12 cards. It turns with scroll and can also be dragged, stepped with the arrow buttons or moved with the arrow keys.
+- **05 Proof:** clicking a figure on the client card draws a line to its source, and the source panel wipes open.
+- **07 AI:** the dark band opens as a growing circle, and the chat types its answer.
+- **08 Client app:** the phone tilts with scroll, and the colour swatches recolour it.
+- **09 Time and cost:** the figures count up; the before/after slider sweeps and can be dragged or moved with the keyboard.
 - **Phones:** a Menu button replaces the links; nothing scrolls sideways at 390 px wide.
-- **Reduced motion** (the system setting): nothing pins or animates and everything is visible; the modules become a grid.
+- **Reduced motion** (the system setting): nothing pins or animates and everything is visible; the modules become a grid, the nine tools become a row of chips beside the Finance AI OS card, and the product stack stands spread apart.
 - **No errors** in the browser console.
 
 ## Content
@@ -70,6 +72,10 @@ Compare with `screenshots/`: `desktop-full-page.png` (1440 x 900, 20 scroll posi
 
 ## Technical notes
 
-- First load is about 1 MB: Inter WOFF2 365 KB, the hero images 58 KB, the script 30 KB, the styles 84 KB. The 877 KB Inter TTF is only a fallback for browsers without WOFF2 support, so modern browsers never download it.
+- First load is about 1 MB: Inter WOFF2 365 KB, the hero images 58 KB, the script 36 KB, the styles 87 KB. The 877 KB Inter TTF is only a fallback for browsers without WOFF2 support, so modern browsers never download it.
 - Tested in Chrome on desktop sizes from 1024 to 2560 px wide, short laptop windows, a 768 x 1024 tablet and a 390 x 844 phone, with and without reduced motion. **Safari and Firefox have not been tested yet: please check both.**
 - Accessibility: there is a skip link, the product screenshot has a hidden text description for screen readers, decorative layers are hidden from them, the carousel and slider work from the keyboard, and the motion respects the reduced-motion setting.
+
+## Change log
+
+- **2026-12-01:** added 01 The problem and 02 The product (brochure pages 2 and 3) between the hero and the overview, with their 3D scroll scenes. The later sections are renumbered 03 to 10, "Scroll to explore" now goes to the problem, and the phone menu and footer list the two new sections. Only `index.html`, `assets/css/site.css` and `assets/js/site.js` changed (plus these notes, the README and the screenshots); no new images, fonts or packages.

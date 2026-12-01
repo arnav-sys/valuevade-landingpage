@@ -39,6 +39,12 @@
 <symbol id="vv-calculator" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18"/><rect x="8" y="6" width="8" height="4"/><path d="M8 14h2M14 14h2M8 18h2M14 18h2"/></symbol>
 <symbol id="vv-alert" viewBox="0 0 24 24"><path d="M12 3.5l9.5 17h-19l9.5-17z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.25" r="1" fill="currentColor" stroke="none"/></symbol>
 <symbol id="vv-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="vv-rupee" viewBox="0 0 24 24"><path d="M7 4.5h10M7 9h10M9 4.5c4 0 6.5 1.5 6.5 4.5S13 13.5 9 13.5H7l8 7"/></symbol>
+<symbol id="vv-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11"/><path d="M15 9V4H4v11h5"/></symbol>
+<symbol id="vv-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></symbol>
+<symbol id="vv-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="vv-line-chart" viewBox="0 0 24 24"><path d="M3 4v16h18"/><path d="M7 15l4-5 3 3 5-6"/></symbol>
+<symbol id="vv-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></symbol>
 <symbol id="vv-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
 </svg>
 
@@ -67,12 +73,14 @@
 
 <div class="menu" id="menu" data-menu hidden>
   <nav class="menu__links" aria-label="Menu">
-    <a href="#overview"><span>01</span>Overview</a>
-    <a href="#modules"><span>02</span>Modules</a>
-    <a href="#proof"><span>03</span>Proof</a>
-    <a href="#ai"><span>05</span>AI brain</a>
-    <a href="#time"><span>07</span>Time and cost</a>
-    <a href="#demo"><span>08</span>Book a demo</a>
+    <a href="#problem"><span>01</span>The problem</a>
+    <a href="#platform"><span>02</span>The product</a>
+    <a href="#overview"><span>03</span>Overview</a>
+    <a href="#modules"><span>04</span>Modules</a>
+    <a href="#proof"><span>05</span>Proof</a>
+    <a href="#ai"><span>07</span>AI brain</a>
+    <a href="#time"><span>09</span>Time and cost</a>
+    <a href="#demo"><span>10</span>Book a demo</a>
   </nav>
   <p class="menu__foot">Finance AI OS by Valuevade · Delhi</p>
 </div>
@@ -222,11 +230,258 @@
 
       <img class="hero__front" data-scene-front src="assets/img/hero/scene-front.webp" alt="" width="2400" height="1500" decoding="async">
 
-      <a class="hero__more" href="#overview" data-intro><span>Scroll to explore</span><svg class="i" aria-hidden="true"><use href="#vv-arrow-right"/></svg></a>
+      <a class="hero__more" href="#problem" data-intro><span>Scroll to explore</span><svg class="i" aria-hidden="true"><use href="#vv-arrow-right"/></svg></a>
     </div>
   </section>
 
-  <!-- ============================================================ 01 OVERVIEW -->
+  <!-- ============================================================ 01 THE PROBLEM (brochure page 2) -->
+  <section class="problem section" id="problem" aria-labelledby="problem-title">
+    <div class="container">
+      <div class="problem__head">
+        <p class="eyebrow" data-reveal><span class="eyebrow__num">01</span>The problem</p>
+        <h2 class="h2" id="problem-title" data-split>Most wealth practices run on too many tools</h2>
+        <p class="problem__lead muted" data-reveal>Distribution, billing, SEBI reports and brokerage each sit in a different platform, and your team feeds the same data into all of them by hand.</p>
+      </div>
+
+      <ol class="pains" role="list">
+        <li class="pain" data-reveal="clip">
+          <div class="pain__top"><span class="pain__icon"><svg class="i" aria-hidden="true"><use href="#vv-copy"/></svg></span><span class="pain__num">01</span></div>
+          <h3 class="pain__title">Manual data feeding</h3>
+          <p class="pain__text">Client details, holdings and statements are typed or uploaded again and again, tool by tool. Every re-key is a chance for a wrong number.</p>
+          <ul class="chips"><li>Re-keying</li><li>Wrong numbers</li><li>Late reports</li></ul>
+        </li>
+        <li class="pain" data-reveal="clip">
+          <div class="pain__top"><span class="pain__icon"><svg class="i" aria-hidden="true"><use href="#vv-layers"/></svg></span><span class="pain__num">02</span></div>
+          <h3 class="pain__title">Many platforms for many jobs</h3>
+          <p class="pain__text">One tool for distribution, another for billing, another for SEBI-compliant reports, another for brokerage and commission. Each has its own login, its own bill and its own copy of your data.</p>
+          <ul class="chips"><li>Distribution</li><li>Billing</li><li>SEBI reports</li><li>Brokerage</li></ul>
+        </li>
+        <li class="pain" data-reveal="clip">
+          <div class="pain__top"><span class="pain__icon"><svg class="i" aria-hidden="true"><use href="#vv-grid"/></svg></span><span class="pain__num">03</span></div>
+          <h3 class="pain__title">Outdated, hard-to-use screens</h3>
+          <p class="pain__text">Many tools still look and feel like software from a decade ago: dense menus, slow screens and statements clients struggle to read.</p>
+          <ul class="chips"><li>Dense menus</li><li>Slow screens</li><li>PDF statements</li></ul>
+        </li>
+        <li class="pain" data-reveal="clip">
+          <div class="pain__top"><span class="pain__icon"><svg class="i" aria-hidden="true"><use href="#vv-lock"/></svg></span><span class="pain__num">04</span></div>
+          <h3 class="pain__title">AI is hard to bring in</h3>
+          <p class="pain__text">A general chatbot does not know your clients, and connecting AI safely to your own data is a project in itself.</p>
+          <ul class="chips"><li>No client context</li><li>Privacy worries</li><li>Integration project</li></ul>
+        </li>
+        <li class="pain" data-reveal="clip">
+          <div class="pain__top"><span class="pain__icon"><svg class="i" aria-hidden="true"><use href="#vv-rupee"/></svg></span><span class="pain__num">05</span></div>
+          <h3 class="pain__title">Expensive to run</h3>
+          <p class="pain__text">Several licences, add-ons and integrations, plus the staff time spent moving data between them, add up every month.</p>
+          <ul class="chips"><li>Licences</li><li>Add-ons</li><li>Integrations</li><li>Staff time</li></ul>
+        </li>
+        <li class="pain pain--result" data-theme="dark" data-reveal="clip">
+          <div class="pain__top"><span class="pain__icon"><svg class="i" aria-hidden="true"><use href="#vv-alert"/></svg></span><span class="pain__num">The result</span></div>
+          <h3 class="pain__title">Slow, costly and error-prone</h3>
+          <p class="pain__text">Reports take weeks, numbers do not match between tools and a skilled team spends its time on data entry instead of clients.</p>
+          <p class="pain__out">Finance AI OS replaces the stack with one platform.</p>
+        </li>
+      </ol>
+    </div>
+
+    <!-- Nine separate tools float in depth, then fly together into one platform as you scroll (site.js: mergeFrame). -->
+    <div class="merge" data-merge>
+      <div class="merge__pin">
+        <div class="container merge__grid">
+          <div class="merge__copy">
+            <p class="merge__count" aria-hidden="true"><b data-merge-n>9</b><span><span data-merge-unit>separate tools</span></span></p>
+            <div class="merge__states">
+              <div class="merge__state" data-merge-state="a">
+                <p class="merge__k">Today: a stack of separate tools</p>
+                <p class="merge__t">Each has its own login, its own bill and its own copy of your data.</p>
+              </div>
+              <div class="merge__state" data-merge-state="b">
+                <p class="merge__k merge__k--on">Finance AI OS</p>
+                <p class="merge__t">One platform, one login, one set of data and one bill.</p>
+              </div>
+            </div>
+          </div>
+          <div class="merge__stage" data-merge-stage>
+            <div class="merge__world" data-merge-world>
+              <ul class="merge__tools" role="list" aria-label="Today: a stack of separate tools">
+                <li class="tool"><span class="tool__name">Distribution software</span><span class="tool__rows" aria-hidden="true"><i>Mehta family</i><i></i><i></i></span><span class="tool__foot" aria-hidden="true"><svg class="i"><use href="#vv-lock"/></svg>Own login<svg class="i"><use href="#vv-rupee"/></svg>Own bill</span></li>
+                <li class="tool"><span class="tool__name">Reporting tool</span><span class="tool__rows" aria-hidden="true"><i>Mehta family</i><i></i><i></i></span><span class="tool__foot" aria-hidden="true"><svg class="i"><use href="#vv-lock"/></svg>Own login<svg class="i"><use href="#vv-rupee"/></svg>Own bill</span></li>
+                <li class="tool"><span class="tool__name">Client app</span><span class="tool__rows" aria-hidden="true"><i>Mehta family</i><i></i><i></i></span><span class="tool__foot" aria-hidden="true"><svg class="i"><use href="#vv-lock"/></svg>Own login<svg class="i"><use href="#vv-rupee"/></svg>Own bill</span></li>
+                <li class="tool"><span class="tool__name">CRM</span><span class="tool__rows" aria-hidden="true"><i>Mehta family</i><i></i><i></i></span><span class="tool__foot" aria-hidden="true"><svg class="i"><use href="#vv-lock"/></svg>Own login<svg class="i"><use href="#vv-rupee"/></svg>Own bill</span></li>
+                <li class="tool"><span class="tool__name">Billing in Excel or Tally</span><span class="tool__rows" aria-hidden="true"><i>Mehta family</i><i></i><i></i></span><span class="tool__foot" aria-hidden="true"><svg class="i"><use href="#vv-lock"/></svg>Own login<svg class="i"><use href="#vv-rupee"/></svg>Own bill</span></li>
+                <li class="tool"><span class="tool__name">Compliance sheets</span><span class="tool__rows" aria-hidden="true"><i>Mehta family</i><i></i><i></i></span><span class="tool__foot" aria-hidden="true"><svg class="i"><use href="#vv-lock"/></svg>Own login<svg class="i"><use href="#vv-rupee"/></svg>Own bill</span></li>
+                <li class="tool"><span class="tool__name">Brokerage reconciliation</span><span class="tool__rows" aria-hidden="true"><i>Mehta family</i><i></i><i></i></span><span class="tool__foot" aria-hidden="true"><svg class="i"><use href="#vv-lock"/></svg>Own login<svg class="i"><use href="#vv-rupee"/></svg>Own bill</span></li>
+                <li class="tool"><span class="tool__name">AI chat subscriptions</span><span class="tool__rows" aria-hidden="true"><i>Mehta family</i><i></i><i></i></span><span class="tool__foot" aria-hidden="true"><svg class="i"><use href="#vv-lock"/></svg>Own login<svg class="i"><use href="#vv-rupee"/></svg>Own bill</span></li>
+                <li class="tool"><span class="tool__name">Email and WhatsApp</span><span class="tool__rows" aria-hidden="true"><i>Mehta family</i><i></i><i></i></span><span class="tool__foot" aria-hidden="true"><svg class="i"><use href="#vv-lock"/></svg>Own login<svg class="i"><use href="#vv-rupee"/></svg>Own bill</span></li>
+              </ul>
+              <span class="merge__arrow" aria-hidden="true"><svg class="i"><use href="#vv-arrow-right"/></svg></span>
+              <div class="merge__one" data-theme="dark">
+                <span class="merge__cube" aria-hidden="true"><svg class="i"><use href="#vv-cube"/></svg></span>
+                <p class="merge__one-t">Finance AI OS</p>
+                <p class="merge__one-s">One platform, one login, one set of data and one bill.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <p class="footnote problem__note" data-reveal>Valuevade’s own reading of the general pattern; individual products differ. SEBI: Securities and Exchange Board of India.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 02 THE PRODUCT (brochure page 3) -->
+  <section class="platform section" id="platform" aria-labelledby="platform-title">
+    <div class="container">
+      <div class="platform__head">
+        <p class="eyebrow" data-reveal><span class="eyebrow__num">02</span>The product</p>
+        <h2 class="h2" id="platform-title" data-split>One platform in five parts, nothing left out</h2>
+        <p class="platform__lead muted" data-reveal>Distribution, client portal, compliance, an AI brain and billing share one login and one set of data. Each part is shown in detail further down this page.</p>
+      </div>
+
+      <div class="platform__body" data-platform>
+        <!-- The five parts as slabs of one platform on a single base of data (site.js lifts the part you are reading). -->
+        <div class="platform__visual" aria-hidden="true">
+          <div class="stack" data-stack>
+            <div class="stack__world" data-stack-world>
+              <span class="stack__shadow"></span>
+              <div class="layer layer--base" style="--n:0">
+                <div class="layer__slab"><div class="layer__in">
+                                    <svg class="layer__art" viewBox="0 0 284 120"><g fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"><path d="M8 100h268M8 76h268M8 52h268"/><path d="M60 40v72M142 40v72M224 40v72" stroke-dasharray="2 4"/></g></svg>
+                  <p class="layer__k"><svg class="i"><use href="#vv-cube"/></svg>Finance AI OS<em>One set of data</em></p>
+                </div></div>
+              </div>
+              <div class="layer" style="--n:1" data-layer="5">
+                <div class="layer__slab"><div class="layer__in">
+                  <svg class="layer__art" viewBox="0 0 284 120"><rect x="8" y="6" width="150" height="108" rx="4" class="a-paper"/><path d="M24 26h70M24 44h118M24 58h118M24 72h96" class="a-line"/><path d="M24 96h60" class="a-ink"/><path d="M110 96h32" class="a-blue"/><rect x="180" y="16" width="96" height="26" rx="13" class="a-chip"/><text x="228" y="33" class="a-txt">GSTR-1</text><rect x="180" y="52" width="96" height="26" rx="13" class="a-chip"/><text x="228" y="69" class="a-txt">GSTR-3B</text><rect x="180" y="88" width="96" height="26" rx="13" class="a-chip a-chip--on"/><text x="228" y="105" class="a-txt a-txt--on">UPI link</text></svg>
+                  <p class="layer__k"><span>5</span>Billing and GST</p>
+                </div></div>
+              </div>
+              <div class="layer" style="--n:2" data-layer="4">
+                <div class="layer__slab"><div class="layer__in">
+                  <svg class="layer__art" viewBox="0 0 284 120"><circle cx="60" cy="60" r="50" class="a-line"/><circle cx="60" cy="60" r="31" class="a-line"/><circle cx="60" cy="60" r="12" class="a-blue"/><circle cx="60" cy="60" r="3" class="a-dot"/><rect x="132" y="14" width="144" height="30" rx="8" class="a-paper"/><path d="M146 29h96" class="a-line"/><rect x="132" y="56" width="116" height="30" rx="8" class="a-chip a-chip--on"/><path d="M146 71h70" class="a-white"/><path d="M132 104h80" class="a-line"/></svg>
+                  <p class="layer__k"><span>4</span>AI brain</p>
+                </div></div>
+              </div>
+              <div class="layer" style="--n:3" data-layer="3">
+                <div class="layer__slab"><div class="layer__in">
+                  <svg class="layer__art" viewBox="0 0 284 120"><g class="a-check"><rect x="8" y="8" width="18" height="18" rx="4"/><path d="M12 17l4 4 7-8"/></g><path d="M40 17h150" class="a-line"/><g class="a-check"><rect x="8" y="42" width="18" height="18" rx="4"/><path d="M12 51l4 4 7-8"/></g><path d="M40 51h120" class="a-line"/><g class="a-check"><rect x="8" y="76" width="18" height="18" rx="4"/><path d="M12 85l4 4 7-8"/></g><path d="M40 85h140" class="a-line"/><path d="M236 14l30 11v22c0 17-12 28-30 33-18-5-30-16-30-33V25l30-11z" class="a-shield"/><path d="M224 46l9 9 16-18" class="a-blue"/></svg>
+                  <p class="layer__k"><span>3</span>Compliance and audit</p>
+                </div></div>
+              </div>
+              <div class="layer" style="--n:4" data-layer="2">
+                <div class="layer__slab"><div class="layer__in">
+                  <svg class="layer__art" viewBox="0 0 284 120"><rect x="10" y="2" width="62" height="116" rx="12" class="a-paper"/><path d="M22 26h26M22 44h38" class="a-line"/><path d="M22 62h38" class="a-ink"/><rect x="22" y="80" width="38" height="14" rx="4" class="a-chip a-chip--on"/><rect x="96" y="12" width="180" height="96" rx="6" class="a-paper"/><path d="M96 30h180" class="a-line"/><path d="M110 80l26-18 20 10 32-24 26 14 36-20" class="a-blue"/></svg>
+                  <p class="layer__k"><span>2</span>Client portal, website and app</p>
+                </div></div>
+              </div>
+              <div class="layer" style="--n:5" data-layer="1">
+                <div class="layer__slab"><div class="layer__in">
+                  <svg class="layer__art" viewBox="0 0 284 120"><path d="M8 112h170" class="a-line"/><path d="M8 96l30-14 26 8 34-30 30 10 46-44" class="a-blue"/><circle cx="174" cy="26" r="4" class="a-dot"/><path d="M200 18h76M200 42h76M200 66h76M200 90h76" class="a-line"/><path d="M200 18h40M200 42h58M200 66h30M200 90h48" class="a-ink"/></svg>
+                  <p class="layer__k"><span>1</span>Mutual fund distribution</p>
+                </div></div>
+              </div>
+            </div>
+          </div>
+          <p class="stack__caption"><span data-stack-now>Part 1 of 5</span><span data-stack-name>Mutual fund distribution software</span></p>
+        </div>
+
+        <ol class="parts" role="list">
+          <li class="part" data-part="1" data-reveal>
+            <div class="part__head">
+              <span class="part__icon"><svg class="i" aria-hidden="true"><use href="#vv-line-chart"/></svg></span>
+              <div class="part__name"><p class="part__k">Part 1</p><h3 class="part__title">Mutual fund distribution software</h3><p class="part__sub">Your back office, orders and clients in one clean view.</p></div>
+              <a class="part__link" href="#modules">See the modules<svg class="i" aria-hidden="true"><use href="#vv-arrow-right"/></svg></a>
+            </div>
+            <ul class="part__list">
+              <li>Client details and holdings fetched automatically</li>
+              <li>Every client and family in one view: value, XIRR, SIPs</li>
+              <li>All investments and portfolios tracked, updated daily</li>
+              <li>Monthly SIP and equity orders, placed after approval</li>
+              <li>Automatic, tax-aware rebalancing against your models</li>
+              <li>ChatGPT-style chat: ask anything about a client</li>
+              <li>Alerts for SIP bounces, KYC, nominees and maturities</li>
+              <li>CRM, client reviews, decks and Excel models</li>
+            </ul>
+          </li>
+          <li class="part" data-part="2" data-reveal>
+            <div class="part__head">
+              <span class="part__icon"><svg class="i" aria-hidden="true"><use href="#vv-globe"/></svg></span>
+              <div class="part__name"><p class="part__k">Part 2</p><h3 class="part__title">Client portal, website and app</h3><p class="part__sub">Your brand on every client’s phone and browser.</p></div>
+              <a class="part__link" href="#client-app">See the client app<svg class="i" aria-hidden="true"><use href="#vv-arrow-right"/></svg></a>
+            </div>
+            <ul class="part__list">
+              <li>Clients track portfolio, SIPs and returns live</li>
+              <li>Alerts for SIPs, reviews and new statements</li>
+              <li>Statements and reports to download any time</li>
+              <li>Approve rebalancing and orders with an OTP</li>
+              <li>AI chat that answers from their own portfolio</li>
+              <li>White-label: your logo, colours and domain</li>
+            </ul>
+          </li>
+          <li class="part" data-part="3" data-reveal>
+            <div class="part__head">
+              <span class="part__icon"><svg class="i" aria-hidden="true"><use href="#vv-shield-check"/></svg></span>
+              <div class="part__name"><p class="part__k">Part 3</p><h3 class="part__title">Compliance and audit</h3><p class="part__sub">Every report your firm must keep, generated for you.</p></div>
+              <a class="part__link" href="#proof">See the proof<svg class="i" aria-hidden="true"><use href="#vv-arrow-right"/></svg></a>
+            </div>
+            <ul class="part__list">
+              <li>Every report the firm must keep, made automatically</li>
+              <li>SEBI RIA audit pack, KYC and nominee status</li>
+              <li>Firm-level SEBI and AMFI filings, prepared for review</li>
+              <li>Capital gains, advance tax and CA packs for every client</li>
+              <li>Due-date calendar with reminders</li>
+              <li>Every number sourced, every action logged</li>
+            </ul>
+          </li>
+          <li class="part" data-part="4" data-reveal>
+            <div class="part__head">
+              <span class="part__icon"><svg class="i" aria-hidden="true"><use href="#vv-target"/></svg></span>
+              <div class="part__name"><p class="part__k">Part 4</p><h3 class="part__title">AI brain</h3><p class="part__sub">An assistant and mentor that knows your whole firm.</p></div>
+              <a class="part__link" href="#ai">See the AI brain<svg class="i" aria-hidden="true"><use href="#vv-arrow-right"/></svg></a>
+            </div>
+            <ul class="part__list">
+              <li>Connected to every data source in the platform</li>
+              <li>Ask anything in plain English; answers come with proof</li>
+              <li>Insights and improvements surfaced automatically</li>
+              <li>Turns answers into actions, sent only after approval</li>
+              <li>Live web search for accurate market and financial data</li>
+              <li>Organises messy client files; edit reports live</li>
+            </ul>
+          </li>
+          <li class="part" data-part="5" data-reveal>
+            <div class="part__head">
+              <span class="part__icon"><svg class="i" aria-hidden="true"><use href="#vv-receipt"/></svg></span>
+              <div class="part__name"><p class="part__k">Part 5</p><h3 class="part__title">Billing and GST accounting</h3><p class="part__sub">Fees, invoices and GST, done for you.</p></div>
+              <a class="part__link" href="#modules">See the modules<svg class="i" aria-hidden="true"><use href="#vv-arrow-right"/></svg></a>
+            </div>
+            <ul class="part__list">
+              <li>Fees from assets or a fixed fee, pro-rated by day</li>
+              <li>Invoices with the right GST, sent by email and app</li>
+              <li>Payments chased with UPI links and reminders</li>
+              <li>AMC commission and trail reconciliation and invoices</li>
+              <li>GST accounting: GSTR-1, GSTR-3B and TDS for your CA</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+
+      <div class="one" data-theme="dark" data-reveal="clip">
+        <div class="one__copy">
+          <h3 class="one__title">And one clean, premium, modern interface</h3>
+          <p class="one__text">A fast, uncluttered design that feels like the apps your clients already love, for your team and for every client.</p>
+        </div>
+        <dl class="one__list">
+          <div><dt>One login</dt><dd>for your whole team</dd></div>
+          <div><dt>One set of data</dt><dd>entered once, checked daily</dd></div>
+          <div><dt>One bill</dt><dd>instead of several tools</dd></div>
+        </dl>
+      </div>
+      <p class="footnote" data-reveal>Interface comparison is Valuevade’s own reading of the general pattern.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 03 OVERVIEW -->
   <section class="overview section" id="overview" aria-labelledby="overview-title">
     <div class="container works" data-reveal>
       <p class="works__label">Works with the systems you already use</p>
@@ -236,7 +491,7 @@
     </div>
 
     <div class="container">
-      <p class="eyebrow" data-reveal><span class="eyebrow__num">01</span>Overview</p>
+      <p class="eyebrow" data-reveal><span class="eyebrow__num">03</span>Overview</p>
       <h2 class="visually-hidden" id="overview-title">Your whole practice in one AI workspace</h2>
       <p class="manifesto" data-manifesto>Finance AI OS is one operating system for mutual fund and wealth management firms. It runs your back office, gives every client an app in your brand, bills them, keeps you compliant and places their orders. An AI that knows your firm works across all of it.</p>
     </div>
@@ -278,12 +533,12 @@
     </div>
   </section>
 
-  <!-- ============================================================ 02 MODULES (cylinder) -->
+  <!-- ============================================================ 04 MODULES (cylinder) -->
   <section class="modules" id="modules" aria-labelledby="modules-title" data-drum-section>
     <div class="modules__pin">
       <div class="container modules__head">
         <div>
-          <p class="eyebrow" data-reveal><span class="eyebrow__num">02</span>Twelve modules</p>
+          <p class="eyebrow" data-reveal><span class="eyebrow__num">04</span>Twelve modules</p>
           <h2 class="h2" id="modules-title" data-split>Everything your firm runs on, in one product</h2>
         </div>
         <p class="modules__sub muted" data-reveal>Twelve modules share one set of data, so nothing is typed twice and every number matches from the back office to the client’s phone.</p>
@@ -477,10 +732,10 @@
     </div>
   </section>
 
-  <!-- ============================================================ 03 PROOF (click path reveal) -->
+  <!-- ============================================================ 05 PROOF (click path reveal) -->
   <section class="proof section" id="proof" aria-labelledby="proof-title">
     <div class="container proof__head">
-      <p class="eyebrow" data-reveal><span class="eyebrow__num">03</span>Proof</p>
+      <p class="eyebrow" data-reveal><span class="eyebrow__num">05</span>Proof</p>
       <h2 class="display" id="proof-title" data-split>Every number, proven.</h2>
       <p class="proof__lead muted" data-reveal>Returns, tax and fees come from exact code, never a guess. Select a figure to trace it back to the feed row, the statement or the calculation behind it.</p>
     </div>
@@ -602,11 +857,11 @@
     </div>
   </section>
 
-  <!-- ============================================================ 04 RULES -->
+  <!-- ============================================================ 06 RULES -->
   <section class="rules section" aria-labelledby="rules-title">
     <div class="container">
       <div class="rules__head">
-        <p class="eyebrow" data-reveal><span class="eyebrow__num">04</span>Principles</p>
+        <p class="eyebrow" data-reveal><span class="eyebrow__num">06</span>Principles</p>
         <h2 class="h2" id="rules-title" data-split>Three rules behind everything</h2>
       </div>
       <ol class="rules__list">
@@ -639,12 +894,12 @@
     </div>
   </section>
 
-  <!-- ============================================================ 05 AI (dark, circle reveal) -->
+  <!-- ============================================================ 07 AI (dark, circle reveal) -->
   <section class="ai" id="ai" data-theme="dark" aria-labelledby="ai-title" data-ai>
     <div class="ai__inner" data-ai-inner>
       <div class="container">
         <div class="ai__head">
-          <p class="eyebrow" data-reveal><span class="eyebrow__num">05</span>AI brain</p>
+          <p class="eyebrow" data-reveal><span class="eyebrow__num">07</span>AI brain</p>
           <h2 class="h2 ai__title" id="ai-title" data-split>General AI knows the internet. Ours knows your firm.</h2>
           <p class="ai__lead" data-reveal>Each morning it reviews every client and the firm as a whole, then tells you what changed, what needs attention and where you can grow. Ask it anything, in plain English.</p>
         </div>
@@ -701,11 +956,11 @@
     </div>
   </section>
 
-  <!-- ============================================================ 06 CLIENT APP -->
+  <!-- ============================================================ 08 CLIENT APP -->
   <section class="app section" id="client-app" aria-labelledby="app-title">
     <div class="container app__grid">
       <div class="app__copy">
-        <p class="eyebrow" data-reveal><span class="eyebrow__num">06</span>Client website and app</p>
+        <p class="eyebrow" data-reveal><span class="eyebrow__num">08</span>Client website and app</p>
         <h2 class="h2" id="app-title" data-split>Your brand in every client’s pocket</h2>
         <p class="muted app__lead" data-reveal>Give every client a modern app and website with your name, logo and colours, not ours. A polished app tells clients your firm is careful and current, and gives them a reason to come back.</p>
         <ul class="ticks">
@@ -755,11 +1010,11 @@
     </div>
   </section>
 
-  <!-- ============================================================ 07 TIME AND COST -->
+  <!-- ============================================================ 09 TIME AND COST -->
   <section class="time section" id="time" aria-labelledby="time-title">
     <div class="container">
       <div class="time__head">
-        <p class="eyebrow" data-reveal><span class="eyebrow__num">07</span>Time and cost</p>
+        <p class="eyebrow" data-reveal><span class="eyebrow__num">09</span>Time and cost</p>
         <h2 class="h2" id="time-title" data-split>The same work in 222 hours a quarter, not 1,380</h2>
         <p class="muted time__lead" data-reveal>A sample firm: Example Wealth Advisors, with 100 client families, 4 relationship managers, 2 operations analysts and 1 compliance and tax person. Finance AI OS does the routine work; the team reviews what is flagged and approves.</p>
       </div>
@@ -805,11 +1060,11 @@
     </div>
   </section>
 
-  <!-- ============================================================ 08 CTA -->
+  <!-- ============================================================ 10 CTA -->
   <section class="cta" id="demo" aria-labelledby="cta-title">
     <div class="container cta__grid">
       <div class="cta__copy">
-        <p class="eyebrow" data-reveal><span class="eyebrow__num">08</span>Next step</p>
+        <p class="eyebrow" data-reveal><span class="eyebrow__num">10</span>Next step</p>
         <h2 class="display" id="cta-title" data-split>Book a free demo</h2>
         <p class="cta__lead" data-reveal>We will show Finance AI OS on the kind of clients, statements and reports your team handles. If it fits, run a free pilot on one quarter of anonymised data, and we will measure your real time savings together.</p>
         <div class="cta__actions" data-reveal>
@@ -845,7 +1100,7 @@
       </div>
       <div class="foot__col">
         <p class="foot__k">On this page</p>
-        <ul class="foot__nav"><li><a href="#overview">Overview</a></li><li><a href="#modules">Modules</a></li><li><a href="#proof">Proof</a></li><li><a href="#ai">AI brain</a></li><li><a href="#time">Time and cost</a></li></ul>
+        <ul class="foot__nav"><li><a href="#problem">The problem</a></li><li><a href="#platform">The product</a></li><li><a href="#overview">Overview</a></li><li><a href="#modules">Modules</a></li><li><a href="#proof">Proof</a></li><li><a href="#ai">AI brain</a></li><li><a href="#time">Time and cost</a></li></ul>
       </div>
       <div class="foot__col">
         <p class="foot__k">Contact</p>

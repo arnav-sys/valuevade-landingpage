@@ -125,6 +125,78 @@
     hero.addEventListener('pointerleave', function () { par.tx = 0; par.ty = 0; });
   }
 
+  /* ---------------------------------------------------------------- 01 the problem: nine tools become one */
+  // Each tool starts somewhere in a loose cloud (x and y as a share of the free room, z in px, then its tilt in degrees)
+  // and flies into one neat deck in the middle; the deck then gives way to the one platform. The counter follows.
+  var merge = $('[data-merge]'), mergeStage = $('[data-merge-stage]'), mergeWorld = $('[data-merge-world]');
+  var tools = merge ? $$('.tool', merge) : [], mergeOne = merge ? $('.merge__one', merge) : null;
+  var mergeN = $('[data-merge-n]'), mergeUnit = $('[data-merge-unit]');
+  var mergeA = $('[data-merge-state="a"]'), mergeB = $('[data-merge-state="b"]');
+  var CLOUD = [
+    [-0.8, -0.64, 40, 8, 20, -3], [0.04, -0.9, -170, 10, -6, 2], [0.82, -0.54, -50, 6, -24, 4],
+    [-0.98, 0.04, -230, -4, 28, 2], [-0.06, -0.02, 110, 4, 8, -2], [0.96, 0.1, -190, -6, -26, -3],
+    [-0.68, 0.72, -70, -10, 18, 3], [0.1, 0.92, -210, -12, -4, -2], [0.74, 0.68, 70, -8, -20, 4]
+  ];
+  var mergeP = -1, mergeShown = -1;
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function mergeFrame(p) {
+    var W = mergeStage.clientWidth, H = mergeStage.clientHeight, tw = tools[0].offsetWidth, th = tools[0].offsetHeight;
+    var fx = Math.max(0, W / 2 - tw / 2), fy = Math.max(0, H / 2 - th / 2);
+    var fade = smooth(0.6, 0.68, p), landed = 0;
+    tools.forEach(function (t, i) {
+      var c = CLOUD[i], k = easeInOut(clamp((p - 0.06 - i * 0.028) / 0.3, 0, 1)), r = 1 - k;
+      if (k > 0.97) landed++;
+      t.style.transform = 'translate3d(' + lerp(c[0] * fx, 0, k).toFixed(1) + 'px,' + lerp(c[1] * fy, (4 - i) * 4, k).toFixed(1) + 'px,' + lerp(c[2], -i * 7, k).toFixed(1) + 'px)' +
+        ' rotateX(' + (c[3] * r).toFixed(2) + 'deg) rotateY(' + (c[4] * r).toFixed(2) + 'deg) rotateZ(' + (c[5] * r).toFixed(2) + 'deg) scale(' + (1 - fade * 0.1).toFixed(3) + ')';
+      t.style.opacity = (1 - fade).toFixed(3);
+    });
+    // The whole cloud turns slightly towards the viewer as it gathers.
+    var g = 1 - smooth(0.04, 0.6, p);
+    mergeWorld.style.transform = 'rotateX(' + (7 * g).toFixed(2) + 'deg) rotateY(' + (-10 * g).toFixed(2) + 'deg)';
+    var o = smooth(0.66, 0.82, p), ro = 1 - o;
+    mergeOne.style.opacity = o.toFixed(3);
+    mergeOne.style.transform = 'translate3d(0,0,' + (ro * -180).toFixed(1) + 'px) rotateX(' + (ro * 12).toFixed(2) + 'deg) rotateY(' + (ro * -24).toFixed(2) + 'deg)';
+    var a = 1 - smooth(0.58, 0.66, p), b = smooth(0.66, 0.76, p);
+    mergeA.style.opacity = a.toFixed(3); mergeA.style.transform = 'translateY(' + (-(1 - a) * 14).toFixed(1) + 'px)';
+    mergeB.style.opacity = b.toFixed(3); mergeB.style.transform = 'translateY(' + ((1 - b) * 14).toFixed(1) + 'px)';
+    mergeA.setAttribute('aria-hidden', a < 0.5 ? 'true' : 'false'); mergeB.setAttribute('aria-hidden', b < 0.5 ? 'true' : 'false');
+    var n = tools.length - Math.max(0, landed - 1);
+    if (n !== mergeShown) { mergeShown = n; mergeN.textContent = n; mergeUnit.textContent = n > 1 ? 'separate tools' : 'platform'; }
+  }
+  if (merge && reduced) { mergeN.textContent = '1'; mergeUnit.textContent = 'platform'; }
+
+  /* ---------------------------------------------------------------- 02 the product: five parts, one platform */
+  // The slabs spread apart as the section comes in; on wide screens the part being read lifts out of the stack.
+  var plat = $('[data-platform]'), stackEl = $('[data-stack]');
+  var layers = plat ? $$('.layer[data-layer]', plat) : [], parts = plat ? $$('.part', plat) : [];
+  var stackNow = $('[data-stack-now]'), stackName = $('[data-stack-name]');
+  var partNames = parts.map(function (p) { return p.querySelector('.part__title').textContent; });
+  var plOn = -2, gap = { v: reduced ? 40 : 12, t: reduced ? 40 : 12 };
+  function platMeasure() {
+    if (!stackEl) return;
+    var w = stackEl.clientWidth, h = stackEl.clientHeight || 480;
+    stackEl.style.setProperty('--k', Math.min(1.12, w / 450, h / 470).toFixed(3));
+    stackEl.style.setProperty('--gap', gap.v.toFixed(2) + 'px');
+  }
+  function platSet(i) {
+    if (i === plOn) return;
+    plOn = i;
+    stackEl.classList.toggle('has-on', i >= 0);
+    layers.forEach(function (l) { l.classList.toggle('is-on', +l.getAttribute('data-layer') === i + 1); });
+    parts.forEach(function (p, j) { p.classList.toggle('is-on', j === i); });
+    stackNow.textContent = i >= 0 ? 'Part ' + (i + 1) + ' of 5' : 'One platform';
+    stackName.textContent = i >= 0 ? partNames[i] : 'Five parts on one set of data';
+  }
+  if (plat) platSet(-1);
+  function platScroll() {
+    var pr = plat.getBoundingClientRect();
+    gap.t = reduced ? 40 : 12 + 30 * smooth(vh * 0.95, vh * 0.25, pr.top);
+    if (reduced || vw <= 1080 || pr.top > vh * 0.5) { platSet(-1); return; }
+    var best = -1, bestD = Infinity;
+    parts.forEach(function (p, j) { var r = p.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - vh * 0.5); if (d < bestD) { bestD = d; best = j; } });
+    platSet(best);
+  }
+
   /* ---------------------------------------------------------------- nav + menu */
   var nav = $('[data-nav]'), bar = $('[data-progress]');
   var navLinks = $$('.nav__links a');
@@ -469,6 +541,8 @@
   function measure() {
     vw = window.innerWidth; vh = window.innerHeight;
     if (hero) M.hero = { top: pageTop(hero), h: hero.offsetHeight };
+    if (merge) M.merge = { top: pageTop(merge), h: merge.offsetHeight };
+    if (plat) M.plat = true;
     if (man) M.man = { top: pageTop(man), h: man.offsetHeight };
     if (steps) M.steps = { top: pageTop(steps), h: steps.offsetHeight };
     if (drumSec) M.drum = { top: pageTop(drumSec), h: drumSec.offsetHeight };
@@ -479,6 +553,7 @@
     M.sections = sections.map(function (s) { return s ? pageTop(s) : 0; });
     drumGeom();
     heroMeasure();
+    platMeasure();
     if (proofShown) proofDraw(proofKey, false);
     if (pendingClip.length) checkClips();
   }
@@ -512,6 +587,14 @@
         hero.style.setProperty('--hero-p', heroP.toFixed(3));
         heroDirty = true;
       }
+
+      // the problem: tools gather into one (only while the scene is near, plus once more to settle at either end)
+      if (M.merge && !reduced) {
+        var mp0 = clamp((y - M.merge.top) / Math.max(1, M.merge.h - vh), 0, 1);
+        if (mp0 !== mergeP) { mergeP = mp0; mergeFrame(mp0); }
+      }
+      // the product: which part is being read
+      if (M.plat) platScroll();
 
       // manifesto
       if (M.man && manWords.length && !reduced) {
@@ -563,6 +646,12 @@
       var nx = par.x + (par.tx - par.x) * pe, ny = par.y + (par.ty - par.y) * pe;
       if (Math.abs(nx - par.x) > 0.0004 || Math.abs(ny - par.y) > 0.0004) { par.x = nx; par.y = ny; heroDirty = true; }
       if (heroDirty) { heroFrame(heroP); heroDirty = false; }
+    }
+
+    // the product: the slabs ease apart
+    if (M.plat && Math.abs(gap.t - gap.v) > 0.05) {
+      gap.v += (gap.t - gap.v) * (1 - Math.pow(1 - 0.1, dt * 60));
+      stackEl.style.setProperty('--gap', gap.v.toFixed(2) + 'px');
     }
 
     // cylinder (eases even when scroll is still)
